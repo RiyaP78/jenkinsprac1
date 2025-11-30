@@ -1,0 +1,52 @@
+The error **0x80248014** when trying to update Windows usually indicates an issue with Windows Update components. Here are some steps to fix it:
+
+### **1. Run the Windows Update Troubleshooter
+1. Open Settings(Win + I).
+2. Go to **System > Troubleshoot > Other troubleshooters**.
+3. Find **Windows Update** and click **Run**.
+4. Follow the on-screen instructions.
+
+### **2. Restart Windows Update Services**
+1. Press **Win + R**, type `services.msc`, and press **Enter**.
+2. Find **Windows Update**, **Background Intelligent Transfer Service (BITS)**, and **Cryptographic Services**.
+3. Right-click each service, select **Restart**.
+
+### **3. Clear the Windows Update Cache**
+1. Open **Command Prompt (Admin)**.
+2. Run these commands one by one:
+   ```
+   net stop wuauserv
+   net stop cryptSvc
+   net stop bits
+   net stop msiserver
+   ```
+3. Delete update cache:
+   ```
+   del /s /q C:\Windows\SoftwareDistribution\
+   ```
+4. Restart services:
+   ```
+   net start wuauserv
+   net start cryptSvc
+   net start bits
+   net start msiserver
+   ```
+5. Restart your PC and try updating again.
+
+### **4. Run SFC and DISM Scans**
+1. Open **Command Prompt (Admin)**.
+2. Run:
+   ```
+   sfc /scannow
+   ```
+3. If issues are found, run:
+   ```
+   DISM /Online /Cleanup-Image /RestoreHealth
+   ```
+
+### **5. Manually Download the Update**
+1. Visit the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/).
+2. Search for **KB5052093**.
+3. Download and install the update manually.
+
+Try these steps and let me know if the issue persists!
